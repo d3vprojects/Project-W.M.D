@@ -1,0 +1,115 @@
+{
+  "mods": [
+    {
+      "id": "projectwmd_core",
+      "name": "ProjectWMD Core",
+      "version": "0.6.0",
+      "author": "MTDev",
+      "type": "Core",
+      "icon": "assets/img/mods/core.png",
+      "description": "# ProjectWMD Core\nEssential QoL improvements, startup optimizations, restored content, and native modding runtime for Worms W.M.D.\n\n## Fast Boot & Performance\n- Removes intro videos and boot fade timers\n- Minifies FrontEnd UI and defers unused menus\n\n## Native UI & Restored Content\n- Full Mods Manager, Game Modes Lobby selector, and Language switcher\n- Optional Unlock All Rewards and platform-exclusive items",
+      "settings": [
+        { "label": "Unlock All Rewards", "description": "Unlocks all rewards & hides the Rewards tab" },
+        { "label": "Platform Exclusives", "description": "Unlocks Steam, Console & Pre-order items" },
+        { "label": "Golden & Silver Weapons", "description": "Enables Golden Bazooka & Silver Grenade" },
+        { "label": "Fast-Forward (Hold F)", "description": "Hold F or RShift to speed up match" },
+        { "label": "Fast Crate Drops", "description": "3x parachute speed & lower drop height" },
+        { "label": "Skip Worm Reactions", "description": "Skips post-blast idle reaction wait" },
+        { "label": "Skip Turn Delays", "description": "Trims pre-damage countdown pauses" }
+      ]
+    },
+    {
+      "id": "visual_remaster",
+      "name": "Visual Remaster",
+      "version": "1.0.0",
+      "author": "ProjectWMD",
+      "type": "Visual",
+      "icon": "assets/img/mods/visual_remaster.png",
+      "description": "# Visual Remaster (OpenGL GLSL)\nModernizes Worms W.M.D (2016) with a native OpenGL post-processing pipeline.\n\n## Key Features\n- Screen-space explosion shockwaves & crater heat-haze\n- Dynamic 2D radial explosion lighting\n- Multi-pass Dual-Kawase HDR bloom\n- AMD FidelityFX CAS sharpening for crisp 2D art\n- ACES Filmic tone mapping & impact chromatic aberration",
+      "settings": [
+        { "label": "Color Grading", "description": "ACES filmic tone mapping profile" },
+        { "label": "CAS Sharpening", "description": "Sharpens 2D sprites and terrain" },
+        { "label": "Vignette", "description": "Subtle edge darkening" },
+        { "label": "Modern Bloom", "description": "HDR glow on bright explosions" },
+        { "label": "Explosion Lighting", "description": "Radial light flash on blasts" },
+        { "label": "Blast Shockwave", "description": "Refraction wave and heat-haze" },
+        { "label": "Impact Aberration", "description": "Chromatic split on heavy hits" }
+      ]
+    },
+    {
+      "id": "camera_shake",
+      "name": "Camera Shake",
+      "version": "1.2.0",
+      "author": "ProjectWMD",
+      "type": "Camera",
+      "icon": "assets/img/mods/camera_shake.png",
+      "description": "# Camera Shake\nAdds visceral additive trauma-based camera shake to explosions and escalating rumble for incoming falling projectiles.\n\n## Key Features\n- Continuous trauma stacking for Armageddon, Air Strikes & Cluster Bombs\n- Incoming missile rumble that escalates until impact or splash\n- Distance falloff & subtle Z-axis impact zoom punch",
+      "settings": [
+        { "label": "Shake Intensity", "description": "Overall shake amplitude and zoom punch" },
+        { "label": "Decay Speed", "description": "How fast explosion shake fades out" },
+        { "label": "Incoming Rumble", "description": "Tension vibration for falling projectiles" },
+        { "label": "Distance Falloff", "description": "Softens shake for off-screen explosions" }
+      ]
+    },
+    {
+      "id": "hitstop",
+      "name": "Hitstop",
+      "version": "1.0.0",
+      "author": "ProjectWMD",
+      "type": "Gameplay",
+      "icon": "assets/img/mods/hitstop.png",
+      "description": "# Cinematic Hitstop\nTurns heavy impacts and lethal blows into dramatic action moments with a 3-act choreography.\n\n## Three-Act Choreography\n- Impact Freeze: brief freeze-frame + dry camera jolt on impact\n- Slow-Motion Flight: dramatic slow-mo as worms & debris fly\n- Smooth Recovery: seamless return to full game speed\n\n## Smart Triggering\n- Only triggers on heavy blasts, huge launches (Bat, Fire Punch), and lethal blows.",
+      "settings": [
+        { "label": "Hitstop Style", "description": "Freeze duration and slow-motion strength" },
+        { "label": "Freeze Camera Jolt", "description": "Crisp dry camera punch during freeze" },
+        { "label": "Trigger Threshold", "description": "Minimum impact strength required" },
+        { "label": "Trigger On Kill", "description": "Always trigger on killing blows" },
+        { "label": "Cooldown", "description": "Minimum time between hitstop moments" }
+      ]
+    },
+    {
+      "id": "smart_ai",
+      "name": "Smart AI",
+      "version": "1.0.0",
+      "author": "ProjectWMD",
+      "type": "Gameplay",
+      "icon": "assets/img/mods/default.png",
+      "description": "# Smart AI Overhaul\nMakes Worms W.M.D CPU opponents play fast, sharp, and human-like.\n\n## Key Features\n- 12-24x faster AI search (eliminates long thinking stalls)\n- Stops wall-shooting & boosts water/low-HP kill confirmation\n- Stops AI from entering vehicles just to sit idle\n- Deterministic surplus weapon dismantling & crafting\n- Real-time adaptive tactics against human and AI opponents",
+      "settings": [
+        { "label": "Fast Thinking", "description": "12-24x faster AI search, cuts thinking stalls" },
+        { "label": "Smart Aim & Finishers", "description": "Stops wall-shooting, boosts water & low-HP kills" },
+        { "label": "Smart Vehicles", "description": "Stops AI entering vehicles just to sit idle" },
+        { "label": "Smart Crafting", "description": "Deterministic weapon dismantling & crafting" },
+        { "label": "Adaptive Tactics", "description": "Profiles human & AI opponents in real time" }
+      ]
+    },
+    {
+      "id": "wild_modes",
+      "name": "Wild Modes",
+      "version": "1.0.0",
+      "author": "ProjectWMD",
+      "type": "Game Modes",
+      "icon": "assets/img/mods/wild_modes.png",
+      "description": "# Wild Modes\nAdds custom game modes selectable directly from the Local Lobby 'Game Mode' dropdown.\n\n## Gun Game (Weapon Escalation)\n- Every team starts on the same infinite weapon\n- Each enemy elimination advances your whole team one tier\n- Score the final kill with Prod or Fire Punch to win",
+      "settings": [
+        { "label": "Weapon Ladder", "description": "Number of weapon tiers to climb" },
+        { "label": "Final Kill Weapon", "description": "Required weapon for the winning kill" },
+        { "label": "Disable Crates", "description": "Prevents crate drops during Gun Game" },
+        { "label": "Disable Crafting", "description": "Disables weapon crafting for players & AI" }
+      ]
+    },
+    {
+      "id": "weapon_fusion",
+      "name": "Weapon Fusion",
+      "version": "0.1.0",
+      "author": "ProjectWMD",
+      "type": "Gameplay",
+      "tag": "Prototype",
+      "icon": "assets/img/mods/weapon_fusion.png",
+      "description": "# Weapon Fusion\nAdds a native FUSION tab to the in-game Weapon Panel where you can combine two weapons from your inventory into a unique hybrid weapon placed into your bottom crafted slots.\n\n## Prototype Recipe\n- Bazooka + Grenade -> Frag Bazooka\n- Fires and explodes like a classic Bazooka\n- Pops out a live bouncing Grenade from the blast that explodes after its fuse runs out",
+      "settings": [
+        { "label": "Consume Base Ammo", "description": "Consumes 1 ammo from each fused weapon" }
+      ]
+    }
+  ]
+}

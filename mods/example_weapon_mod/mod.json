@@ -1,0 +1,36 @@
+{
+  "id": "example_weapon_mod",
+  "name": "Super Bazooka (Demo)",
+  "version": "0.1.0",
+  "author": "ProjectWMD",
+  "type": "Weapon",
+  "icon": "icon.png",
+  "thumbnails": [
+    "thumb1.png",
+    "thumb2.png",
+    "thumb3.png"
+  ],
+  "description": "Example weapon mod entry discovered automatically from mods/example_weapon_mod/mod.json.\n\nIncludes a custom 128x128 icon, a 3-slide preview gallery, and editable mod settings stored in mods/example_weapon_mod/config.ini. Actual weapon stat overrides will hook into these settings in Phase 3.",
+  "settings": [
+    {
+      "key": "damage_multiplier",
+      "label": "Blast Damage Multiplier",
+      "type": "choice",
+      "options": ["1.0x", "1.5x", "2.0x", "3.0x"],
+      "default": "1.5x"
+    },
+    {
+      "key": "starting_ammo",
+      "label": "Starting Ammo",
+      "type": "choice",
+      "options": ["3", "5", "10", "Infinite"],
+      "default": "5"
+    },
+    {
+      "key": "homing_guidance",
+      "label": "Homing Guidance",
+      "type": "bool",
+      "default": "false"
+    }
+  ]
+}

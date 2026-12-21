@@ -1,0 +1,221 @@
+# Worms W.M.D Reconnaissance Report
+
+- **Directory:** `/mnt/HD1/Games/Worms W.M.D`
+
+## Top-Level Files & Folders
+- `Audio` (DIR)
+- `ChromaAppInfo.xml` (0.0 MB)
+- `CommonData` (DIR)
+- `DLC` (DIR)
+- `DataPC` (DIR)
+- `Default.cfg` (0.0 MB)
+- `EULA.txt` (0.06 MB)
+- `Galaxy.dll` (9.96 MB)
+- `GogGalaxyHooks.dll` (0.08 MB)
+- `Launch Worms W.M.D.lnk` (0.0 MB)
+- `Qt5Core.dll` (3.92 MB)
+- `Qt5Gui.dll` (4.17 MB)
+- `Qt5OpenGL.dll` (0.26 MB)
+- `Qt5Widgets.dll` (4.17 MB)
+- `QtSolutions_PropertyBrowser-head.dll` (0.56 MB)
+- `Worms W.M.D.exe` (19.51 MB)
+- `dxgi.dll` (0.55 MB)
+- `fmod_event.dll` (0.4 MB)
+- `fmod_eventL.dll` (0.42 MB)
+- `fmod_event_net.dll` (0.78 MB)
+- `fmod_event_netL.dll` (0.46 MB)
+- `fmodex.dll` (1.2 MB)
+- `fmodexL.dll` (1.24 MB)
+- `glut32.dll` (0.25 MB)
+- `gog.ico` (0.07 MB)
+- `goggame-1448620034.hashdb` (0.0 MB)
+- `goggame-1448620034.ico` (0.13 MB)
+- `goggame-1448620034.id` (0.0 MB)
+- `goggame-1448620034.info` (0.0 MB)
+- `goggame-galaxyFileList.ini` (0.0 MB)
+- `icudt52.dll` (22.42 MB)
+- `icuin52.dll` (1.75 MB)
+- `icuuc52.dll` (1.28 MB)
+- `imageformats` (DIR)
+- `libcryptoMD.dll` (1.72 MB)
+- `libcurl.dll` (2.0 MB)
+- `libsslMD.dll` (0.36 MB)
+- `opengl32.dll` (0.14 MB)
+- `platforms` (DIR)
+- `support.ico` (0.06 MB)
+- `uidata` (DIR)
+- `unins000.dat` (2.09 MB)
+- `unins000.exe` (1.28 MB)
+- `unins000.ini` (0.0 MB)
+- `unins000.msg` (0.02 MB)
+- `wads` (DIR)
+- `webcache.zip` (0.33 MB)
+- `xinput9_1_0.dll` (0.04 MB)
+
+## Binary: `Worms W.M.D.exe`
+- **Size:** 19.51 MB
+- **Architecture:** x86 (32-bit)
+- **PDB hints:** ['D:\\work\\bb345f4d36d28eb3\\WMD\\Main\\Code\\Game\\Src\\Worms2016\\Win32\\FinalQT_GOG\\Worms W.M.D.pdb']
+- **Lua detected:** False | **Qt5 detected:** True
+- **Total MSVC RTTI classes:** 1825
+- **Best Proxy DLL candidates:** `WINHTTP.dll, DINPUT8.dll, WINMM.dll`
+- **All DLL imports (28):** `Qt5Core.dll, Qt5Gui.dll, Qt5OpenGL.dll, OPENGL32.dll, Qt5Widgets.dll, QtSolutions_PropertyBrowser-head.dll, KERNEL32.dll, USER32.dll, MSVCP110.dll, MSVCR110.dll, glut32.dll, libcurl.dll, WINHTTP.dll, WS2_32.dll, XINPUT9_1_0.dll, DINPUT8.dll, Galaxy.dll, fmodex.dll, fmod_event.dll, libsslMD.dll, libcryptoMD.dll, GDI32.dll, ADVAPI32.dll, SHELL32.dll, ole32.dll, OLEAUT32.dll, WINMM.dll, mfc110u.dll`
+
+### Sample UI RTTI Classes (up to 40)
+- `.?AVBaseEventImpl@Gui@@`
+- `.?AVBaseItemImpl@Gui@@`
+- `.?AVBuildingMan@@`
+- `.?AVChatEventImpl@Gui@@`
+- `.?AVColourFit@squish@@`
+- `.?AVControllAllBuildingsOnceCriterion@@`
+- `.?AVDataEventImpl@Gui@@`
+- `.?AVFeBaseButtonImpl@@`
+- `.?AVFeBaseScreen@@`
+- `.?AVFeBaseScreenHandler@@`
+- `.?AVFeButtonItemImpl@@`
+- `.?AVFinishLevelWithAllBuildingsCriterion@@`
+- `.?AVFlowItemImpl@Gui@@`
+- `.?AVFormItemImpl@Gui@@`
+- `.?AVGridItemImpl@Gui@@`
+- `.?AVIP2_NDS_BuildDPL_Task@@`
+- `.?AVIconItemImpl@Gui@@`
+- `.?AVInputEventImpl@Gui@@`
+- `.?AVItemEventImpl@Gui@@`
+- `.?AVJoystickButtonMessage@@`
+- `.?AVListItemImpl@Gui@@`
+- `.?AVMeshItemImpl@Gui@@`
+- `.?AVNUI_Cache@@`
+- `.?AVObjectImpl@Gui@@`
+- `.?AVPlaybackQuit@ReplayFile@@`
+- `.?AVPositionalEventImpl@Gui@@`
+- `.?AVQAbstractButton@@`
+- `.?AVQDialog@@`
+- `.?AVQDialogButtonBox@@`
+- `.?AVQDockWidget@@`
+- `.?AVQGLWidget@@`
+- `.?AVQGuiApplication@@`
+- `.?AVQListWidget@@`
+- `.?AVQListWidgetItem@@`
+- `.?AVQMenu@@`
+- `.?AVQMenuBar@@`
+- `.?AVQPushButton@@`
+- `.?AVQTabWidget@@`
+- `.?AVQTableWidget@@`
+- `.?AVQTableWidgetItem@@`
+
+### Sample Weapon/Scheme RTTI Classes (up to 40)
+- `.?AVBazookaPayload@@`
+- `.?AVBazookaPiePayload@@`
+- `.?AVCraftOnEnemyTurnCriterion@@`
+- `.?AVCraftSelectedWeapons@@`
+- `.?AVCraftWeaponsCriterion@@`
+- `.?AVCraftingMan@@`
+- `.?AVDontUseWeaponCriterion@@`
+- `.?AVGasGrenadePayload@@`
+- `.?AVGetKillsWithWeaponCriterion@@`
+- `.?AVGetKillsWithWeaponTypeCriterion@@`
+- `.?AVGoldenBazookaPayload@@`
+- `.?AVGrenadePayload@@`
+- `.?AVHolyHandGrenadePayload@@`
+- `.?AVHolyMineGrenadePayload@@`
+- `.?AVInvalidKeyLength@PK_SignatureScheme@CryptoPP@@`
+- `.?AVKeyTooShort@PK_SignatureScheme@CryptoPP@@`
+- `.?AVKillLastWormWithWeapon@@`
+- `.?AVKillWormsWithCraftedWeaponCriterion@@`
+- `.?AVLegacyWeaponData@@`
+- `.?AVLegacyWeapons@@`
+- `.?AVPK_SignatureScheme@CryptoPP@@`
+- `.?AVProjectileGadget@@`
+- `.?AVRGScheme@@`
+- `.?AVSilverGrenadePayload@@`
+- `.?AVStickyGrenadePayload@@`
+- `.?AVTetheredProjectileGadget@@`
+- `.?AVUseWeaponCriterion@@`
+- `.?AVWinByCraftedWeaponsOnlyCriterion@@`
+- `.?AVXBundlerProjectSettings@@`
+- `.?AVXProjectionMatrixEntry@@`
+- `.?AVXUniformWorldViewProjectionMatrix@@`
+- `.?AVcIP2_WP_Crafting@@`
+- `.?AVcIP2_WP_CraftingButton@@`
+
+## Binary: `unins000.exe`
+- **Size:** 1.28 MB
+- **Architecture:** x86 (32-bit)
+- **PDB hints:** none
+- **Lua detected:** False | **Qt5 detected:** False
+- **Total MSVC RTTI classes:** 0
+- **Best Proxy DLL candidates:** `version.dll`
+- **All DLL imports (24):** `oleaut32.dll, advapi32.dll, user32.dll, kernel32.dll, kernel32.dll, user32.dll, msimg32.dll, gdi32.dll, version.dll, mpr.dll, kernel32.dll, advapi32.dll, comctl32.dll, kernel32.dll, oleaut32.dll, ole32.dll, oleaut32.dll, comctl32.dll, shell32.dll, shell32.dll, comdlg32.dll, ole32.dll, advapi32.dll, oleaut32.dll`
+
+## Folder `wads/` (3 files)
+- `uidata_0.wad` (1050264.0 KB) magic=b'@\x00\x00\x00\x01\x00\x00\x00'
+- `uidata_1.wad` (1039730.7 KB) magic=b'@\x00\x00\x00\x01\x00\x00\x00'
+- `uidata_2.wad` (1030741.7 KB) magic=b'@\x00\x00\x00\x01\x00\x00\x00'
+
+## Folder `uidata/` (28 files)
+- `video/LINUX/Worms_01.sbtl` (0.4 KB) magic=b'//Format'
+- `video/LINUX/Worms_02.sbtl` (0.4 KB) magic=b'//Format'
+- `video/LINUX/Worms_03.sbtl` (0.3 KB) magic=b'//Format'
+- `video/LINUX/Worms_04.sbtl` (0.3 KB) magic=b'//Format'
+- `video/LINUX/Worms_05.sbtl` (0.3 KB) magic=b'//Format'
+- `video/LINUX/Worms_06.sbtl` (0.3 KB) magic=b'//Format'
+- `video/OSX/Worms_01.sbtl` (0.4 KB) magic=b'//Format'
+- `video/OSX/Worms_02.sbtl` (0.4 KB) magic=b'//Format'
+- `video/OSX/Worms_03.sbtl` (0.3 KB) magic=b'//Format'
+- `video/OSX/Worms_04.sbtl` (0.3 KB) magic=b'//Format'
+- `video/OSX/Worms_05.sbtl` (0.3 KB) magic=b'//Format'
+- `video/OSX/Worms_06.sbtl` (0.3 KB) magic=b'//Format'
+- `video/Team17Logo.wmv` (1264.7 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/WMDLogo.wmv` (6130.4 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/WMDLogo_In.wmv` (3653.8 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/WMDLogo_Out.wmv` (1575.6 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/Worms_01.sbtl` (0.4 KB) magic=b'//Format'
+- `video/Worms_01.wmv` (63794.6 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/Worms_02.sbtl` (0.4 KB) magic=b'//Format'
+- `video/Worms_02.wmv` (92575.9 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/Worms_03.sbtl` (0.3 KB) magic=b'//Format'
+- `video/Worms_03.wmv` (115575.9 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/Worms_04.sbtl` (0.3 KB) magic=b'//Format'
+- `video/Worms_04.wmv` (108029.0 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/Worms_05.sbtl` (0.3 KB) magic=b'//Format'
+- `video/Worms_05.wmv` (108349.3 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+- `video/Worms_06.sbtl` (0.3 KB) magic=b'//Format'
+- `video/Worms_06.wmv` (98904.0 KB) magic=b'0&\xb2u\x8ef\xcf\x11'
+
+## Folder `DataPC/` (494 files)
+- `Bundles/BundleStrings.xom` (4.4 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/China.bdl` (56011.1 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Core.bdl` (0.4 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/DevOnly.bdl` (14.8 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/England.bdl` (85181.7 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Font.bdl` (3351.8 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Fort.bdl` (35663.7 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/France.bdl` (13382.1 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Hell.bdl` (43035.5 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/In-Game.bdl` (72114.8 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Jungle.bdl` (49186.3 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Mexico.bdl` (55219.0 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/ParticleShaders.xom` (7823.1 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Russia.bdl` (53562.7 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/ShaderProgLibrary.xom` (3252.4 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Space.bdl` (40784.6 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Startup.bdl` (40.5 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/SuperBundle.bdl` (17400.3 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/Usa.bdl` (69509.6 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Bundles/WorldSystem.bdl` (2028.0 KB) magic=b'MOIK\x00\x00\x00\x02'
+- `Default.cfg` (0.0 KB) magic=b'/W:1280 '
+- `FrontEnd.gui` (174.7 KB) magic=b'\x00\x01\x00\x00\x00\xb3\xba\x02'
+- `FrontEnd.gui64` (175.3 KB) magic=b'\x00\x01\x00\x00\x003\xbd\x02'
+- `GOGConfig.txt` (6.0 KB) magic=b'gog_conf'
+- `Language/AllTextBra.bin` (140.1 KB) magic=b'\x01\x00\x00\x00\x8d0\x02\x00'
+- `Language/AllTextBra64.bin` (164.9 KB) magic=b'\x01\x00\x00\x00\xad\x93\x02\x00'
+- `Language/AllTextChs.bin` (129.3 KB) magic=b'\x01\x00\x00\x00U\x05\x02\x00'
+- `Language/AllTextChs64.bin` (154.1 KB) magic=b'\x01\x00\x00\x00uh\x02\x00'
+- `Language/AllTextCze.bin` (48.0 KB) magic=b'\x01\x00\x00\x00\x05\xc0\x00\x00'
+- `Language/AllTextCze64.bin` (72.8 KB) magic=b'\x01\x00\x00\x00%#\x01\x00'
+- ... (+464 more files)
+
+## Folder `CommonData/` (3 files)
+- `Scripts/SceneScript.xss` (21.8 KB) magic=b'//*-----'
+- `local.cfg` (0.2 KB) magic=b'/W:2560\r'
+- `scripts.rpg` (759.0 KB) magic=b'7\xc5\x97\xee\xbeO\nT'

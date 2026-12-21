@@ -1,0 +1,177 @@
+{
+  "id": "wild_modes",
+  "name": "Wild Modes",
+  "icon": "icon.png",
+  "version": "1.0.0",
+  "author": "ProjectWMD",
+  "type": "Game Modes",
+  "description": "# Wild Modes\nAdds custom game modes selectable directly from the Local Lobby 'Game Mode' dropdown.\n\n## Escalation\n- Every team starts on the same infinite weapon\n- Each enemy elimination advances your whole team one tier\n- Score the final kill with Prod or Fire Punch to win\n\n## Mystery\n- Every worm's turn rolls 1 random weapon or utility (1 ammo)\n- Includes normal & crafted weapons/utilities\n- All other weapons and crafting are locked; Skip Go is always available\n\n## Monarch\n- Each team has a larger, 300 HP Monarch worm (-35% knockback)\n- Monarch gets Girder, Prod, Parachute, Teleport (3T CD) & Skip Go\n- Bodyguards deal +15% damage while alive; Monarch death = instant defeat\n\n## Hot Potato\n- One random worm holds a ticking Hot Potato above its head\n- Pass it to enemies by damaging them or touching them\n- When the fuse hits 0, the carrier explodes!",
+  "settings": [
+    {
+      "section": "Global",
+      "key": "wild_toasts",
+      "label": "Match Toasts",
+      "description": "Show Wild Modes toast banners",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Global",
+      "key": "final_kill_replay",
+      "label": "Final Kill Replay",
+      "description": "Play action replay on match win",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Escalation",
+      "key": "gun_game_ladder",
+      "label": "Weapon Ladder",
+      "description": "Number of weapon tiers to climb",
+      "type": "choice",
+      "options": ["Quick (5)", "Classic (8)", "Extended (14)", "Full Arsenal (26)"],
+      "default": "Classic (8)"
+    },
+    {
+      "section": "Escalation",
+      "key": "final_weapon",
+      "label": "Final Kill Weapon",
+      "description": "Required weapon for the winning kill",
+      "type": "choice",
+      "options": ["Prod", "Fire Punch"],
+      "default": "Prod"
+    },
+    {
+      "section": "Escalation",
+      "key": "gg_mobility_kit",
+      "label": "Mobility Kit",
+      "description": "Give Ninja Rope, Parachute & Skip",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Escalation",
+      "key": "gg_tier_heal",
+      "label": "Tier-Up Heal",
+      "description": "Heal active worm +25 HP on level up",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Escalation",
+      "key": "gg_demotion",
+      "label": "Suicide Demotion",
+      "description": "Drop 1 tier on self-elimination",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Escalation",
+      "key": "disable_crates",
+      "label": "Disable Crates",
+      "description": "Block crate drops in Escalation",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Escalation",
+      "key": "disable_crafting",
+      "label": "Disable Crafting",
+      "description": "Disable crafting for all teams",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Mystery",
+      "key": "rr_include_crafted",
+      "label": "Include Crafted Weapons",
+      "description": "Allow crafted items in draw",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Mystery",
+      "key": "rr_include_utilities",
+      "label": "Include Utilities",
+      "description": "Add 1 bonus utility per turn",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Mystery",
+      "key": "rr_double_choice",
+      "label": "Double Weapon Choice",
+      "description": "Roll 2 weapons, use 1 per turn",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Mystery",
+      "key": "rr_jackpot_turns",
+      "label": "Jackpot Turns (15%)",
+      "description": "15% chance for 3-weapon mega draw",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Mystery",
+      "key": "rr_parachute",
+      "label": "Always Parachute",
+      "description": "Keep Parachute & Skip Go ready",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Mystery",
+      "key": "rr_disable_crates",
+      "label": "Disable Crates",
+      "description": "Block crate drops in Mystery",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Monarch",
+      "key": "monarch_hp",
+      "label": "Monarch HP",
+      "description": "Starting HP for each Monarch",
+      "type": "choice",
+      "options": ["200", "250", "300", "500"],
+      "default": "300"
+    },
+    {
+      "section": "Monarch",
+      "key": "monarch_scale",
+      "label": "Monarch Size",
+      "description": "Visual size of each Monarch",
+      "type": "choice",
+      "options": ["1.3x", "1.6x", "1.8x"],
+      "default": "1.6x"
+    },
+    {
+      "section": "Hot Potato",
+      "key": "hp_fuse_turns",
+      "label": "Fuse Turns",
+      "description": "Turns before Hot Potato explodes",
+      "type": "choice",
+      "options": ["2", "3", "4", "Random (2-4)"],
+      "default": "3"
+    },
+    {
+      "section": "Hot Potato",
+      "key": "hp_blast_damage",
+      "label": "Blast Power",
+      "description": "Explosion size when fuse hits 0",
+      "type": "choice",
+      "options": ["Standard", "Heavy", "Fatal"],
+      "default": "Heavy"
+    },
+    {
+      "section": "Hot Potato",
+      "key": "hp_pass_touch",
+      "label": "Pass by Touch",
+      "description": "Pass potato by touching a worm",
+      "type": "bool",
+      "default": "true"
+    }
+  ]
+}

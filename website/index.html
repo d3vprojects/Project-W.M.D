@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProjectWMD — Native Modding Framework for Worms W.M.D</title>
+  <meta name="description" content="A native modular modding framework for Worms W.M.D. No extra launchers or external overlays. Works with Steam and GOG on Windows and Linux." />
+  <meta property="og:title" content="ProjectWMD — Native Modding Framework for Worms W.M.D" />
+  <meta property="og:description" content="Built right into the game with no extra launchers or external overlays. Works with Steam and GOG versions on Windows and Linux." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/img/logo.png" />
+  <link rel="icon" type="image/png" href="assets/img/mods/core.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">PROJECT <span>W.M.D</span></a>
+      <nav class="nav-links">
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="mods.html" class="nav-link">MODS</a>
+        <a href="#docs" class="nav-link" data-docs-trigger>DOCS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <img
+          src="assets/img/logo.png"
+          alt="ProjectWMD Logo"
+          class="hero-logo"
+        />
+        <h1 class="hero-title">A Native Modding Framework for Worms W.M.D</h1>
+        <p class="hero-desc">
+          Built right into the game with no extra launchers or external overlays.
+          Works with Steam and GOG versions on Windows and Linux.
+        </p>
+
+        <div class="actions">
+          <button type="button" class="wmd-btn" data-docs-trigger>DOCS</button>
+          <a href="mods.html" class="wmd-btn">MODS</a>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to What is Project W.M.D">
+        <span>EXPLORE</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container">
+        <h2 class="section-title">WHAT IS PROJECT W.M.D?</h2>
+        <div class="about-copy">
+          <p>
+            ProjectWMD is a modular modding framework that expands Worms W.M.D cleanly without changing your original game files.
+            It loads automatically when you start the game and works across both Steam and GOG editions on Windows and Linux.
+          </p>
+          <p>
+            Instead of external launchers or overlays, everything lives directly inside the game&rsquo;s own interface &mdash;
+            adding a native Mods menu with mod cards, previews, and live settings, alongside custom game modes, visual enhancements,
+            and gameplay improvements.
+          </p>
+          <p>
+            Built for singleplayer, local matches, and private games with friends, every change stays separate and 100% reversible.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mods" class="section">
+      <div class="container">
+        <h2 class="section-title">CURRENT MODS</h2>
+        <p class="section-sub">
+          ProjectWMD is in active development &mdash; these built-in mods are already up and running.
+        </p>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-head card-head-icon">
+              <img src="assets/img/mods/core.png" alt="ProjectWMD Core" class="home-mod-icon" loading="lazy" />
+              <h3>CORE &amp; LOBBY FREEDOM</h3>
+            </div>
+            <p>
+              Faster startup and turn pacing, fast-forward controls, Solo Sandbox mode,
+              AI vs AI spectator matches, and custom gravity, wind, bounce, and damage settings.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head card-head-icon">
+              <img src="assets/img/mods/visual_remaster.png" alt="Visual Remaster" class="home-mod-icon" loading="lazy" />
+              <h3>VISUAL REMASTER</h3>
+            </div>
+            <p>
+              Enhanced lighting, crisp sharpening, soft glow effects, explosion shockwaves,
+              and richer colors rendered directly in-game.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head card-head-icon">
+              <img src="assets/img/mods/camera_shake.png" alt="Camera Shake" class="home-mod-icon" loading="lazy" />
+              <h3>CAMERA SHAKE &amp; HITSTOP</h3>
+            </div>
+            <p>
+              Punchy screen shake and brief impact pauses timed to explosions and big hits,
+              making every blast feel heavier.
+            </p>
+          </article>
+        </div>
+
+        <div class="section-cta">
+          <a href="mods.html" class="wmd-btn">EXPLORE ALL MODS</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      ProjectWMD &mdash; Independent fan-made modding framework in active development. Not affiliated with Team17.
+    </div>
+  </footer>
+
+  <div id="docs-toast" class="toast" role="status" aria-live="polite">
+    DOCS ARE COMING SOON &mdash; PROJECT W.M.D IS IN DEVELOPMENT
+  </div>
+
+  <script src="nav.js"></script>
+</body>
+</html>
