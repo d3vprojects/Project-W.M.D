@@ -18,7 +18,7 @@ struct Status {
     std::string notes;
 };
 
-// Launches a non-blocking background thread to check mtdevdev/ProjectWMD-Releases/main/manifest.json.
+// Launches a non-blocking background thread to check mtdevdev/ProjectWMD/main/manifest.json.
 // Fails silently when offline or unreachable (3s timeout).
 void StartAsyncCheck(LogFn logFn, void* gameHwnd = nullptr);
 

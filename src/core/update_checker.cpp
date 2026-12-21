@@ -107,7 +107,7 @@ std::string FetchManifestHttps() {
             HINTERNET hRequest = pOpenRequest(
                 hConnect,
                 L"GET",
-                L"/mtdevdev/ProjectWMD-Releases/main/manifest.json",
+                L"/mtdevdev/ProjectWMD/main/manifest.json",
                 nullptr,
                 nullptr,
                 nullptr,
@@ -159,7 +159,7 @@ DWORD WINAPI CheckThreadProc(LPVOID) {
         g_status.updateAvailable = newer;
         g_status.latestVersion   = remoteVer;
         g_status.releaseUrl      = releaseUrl.empty()
-            ? "https://github.com/mtdevdev/ProjectWMD-Releases/releases/latest"
+            ? "https://github.com/mtdevdev/ProjectWMD/releases/latest"
             : releaseUrl;
         g_status.notes           = notes;
     }
@@ -203,7 +203,7 @@ Status GetStatus() {
 void OpenReleasePage() {
     const Status st = GetStatus();
     const std::string url = st.releaseUrl.empty()
-        ? "https://github.com/mtdevdev/ProjectWMD-Releases/releases/latest"
+        ? "https://github.com/mtdevdev/ProjectWMD/releases/latest"
         : st.releaseUrl;
     ShellExecuteA(nullptr, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
