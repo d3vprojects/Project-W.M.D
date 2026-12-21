@@ -12,6 +12,7 @@
 #include "core/texture_loader.h"
 #include "core/addresses.h"
 #include "core/core_qol.h"
+#include "core/update_checker.h"
 #include "modules/camera_shake/camera_shake.h"
 #include "modules/hitstop/hitstop.h"
 #include "modules/rapid_play/rapid_play.h"
@@ -1419,6 +1420,7 @@ static void __fastcall Hook_Btn_Update(void* self, void*) {
             static_cast<unsigned long>(id),
             g_jsonPreloadedCount.load(std::memory_order_relaxed),
             g_jsonDeferredCount.load(std::memory_order_relaxed));
+        projectwmd::update_checker::StartAsyncCheck(&Log, GetActiveWindow());
     }
     uint32_t rev = GetCurrentUiRev();
 

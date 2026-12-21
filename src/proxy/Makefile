@@ -19,6 +19,7 @@ SRCS := dinput8_proxy.cpp \
 	../core/lua_runtime.cpp \
 	../core/texture_loader.cpp \
 	../core/core_qol.cpp \
+	../core/update_checker.cpp \
 	../modules/camera_shake/camera_shake.cpp \
 	../modules/hitstop/hitstop.cpp \
 	../modules/rapid_play/rapid_play.cpp \
@@ -41,7 +42,7 @@ $(LUA_OBJ_DIR)/%.o: $(LUA_DIR)/%.c | $(LUA_OBJ_DIR)
 $(LUA_LIB): $(LUA_OBJS) | $(OUT_DIR)
 	$(AR) rcs $@ $^
 
-$(TARGET): $(SRCS) $(LUA_LIB) ../core/addresses.h ../core/mod_registry.h ../core/mode_registry.h ../core/lua_runtime.h ../core/texture_loader.h ../core/core_qol.h ../modules/camera_shake/camera_shake.h ../modules/hitstop/hitstop.h ../modules/rapid_play/rapid_play.h ../modules/restored_content/restored_content.h ../modules/wild_modes/wild_modes.h ../modules/weapon_fusion/weapon_fusion.h ../modules/visual_remaster/visual_remaster.h ../modules/smart_ai/smart_ai.h ../modules/controls_fix/controls_fix.h dinput8_proxy.def | $(OUT_DIR)
+$(TARGET): $(SRCS) $(LUA_LIB) ../core/addresses.h ../core/mod_registry.h ../core/mode_registry.h ../core/lua_runtime.h ../core/texture_loader.h ../core/core_qol.h ../core/update_checker.h ../modules/camera_shake/camera_shake.h ../modules/hitstop/hitstop.h ../modules/rapid_play/rapid_play.h ../modules/restored_content/restored_content.h ../modules/wild_modes/wild_modes.h ../modules/weapon_fusion/weapon_fusion.h ../modules/visual_remaster/visual_remaster.h ../modules/smart_ai/smart_ai.h ../modules/controls_fix/controls_fix.h dinput8_proxy.def | $(OUT_DIR)
 	$(CXX) $(CXXFLAGS) -I.. -I$(LUA_DIR) $(SRCS) dinput8_proxy.def -o $(TARGET) -Wl,--kill-at $(LIBS)
 
 clean:
