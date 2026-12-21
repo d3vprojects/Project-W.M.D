@@ -1,41 +1,46 @@
 # ProjectWMD
 
-**ProjectWMD** is a 100% native, modular modding framework and mod loader for **Worms W.M.D** (Steam & GOG Win32 editions, via runtime AOB/RTTI resolution).
+ProjectWMD is a native mod loader and modding framework for Worms W.M.D (Win32 Steam and GOG builds). It works through a 32-bit `dinput8.dll` proxy and loose-file overrides, so it never modifies your original `.wad` game archives and can be removed at any time by deleting the added files.
 
-Rather than drawing an external overlay on top of the game, ProjectWMD extends Worms W.M.D's own UI engine (`cIP2_2D*`), Named Data System (`cNDS_System`), loose-file asset pipeline, and C++ gameplay internals directly via a lightweight 32-bit `dinput8.dll` proxy.
+This project is strictly a mod loader. It does not replace the game and requires an official copy of Worms W.M.D. All source code is open here so anyone can inspect what `dinput8.dll` does or compile it from scratch.
 
-## Current Features (v0.3 — ProjectWMD Core)
-- **Native DLL Loader (`dinput8.dll`):** Clean 32-bit x86 `DirectInput8Create` forwarder with byte-verified runtime hooks and `projectwmd.log` diagnostics.
-- **Native `MODS` Tab & Screen:** Replaces the unused `Community` slot right above `Help & Options` (`Single Player` → `Multiplayer` → `Customisation` → **`Mods`** → `Help & Options`) via a reversible loose-file override (`uidata/menus/WMD_FrontEnd.bkm`).
-- **Cleaner Main Menu:** Removes the dead ESL News Feed box and shifts the main menu buttons cleanly upward while keeping all right-hand panels centered and the profile bar anchored.
-- **Main Menu Tab Toggle:** Clicking an already-open main menu tab cleanly closes its panel back to the animated castle background.
-- **Native Settings Language Dropdown:** Adds a genuine `cIP2_2DDropDown` under **Help & Options → Settings** powered by custom `cNDS_System` schema entries and callbacks, supporting all 10 game languages with persistent `projectwmd.ini` storage and automatic localization of the row label and restart warning.
+## What is included
 
-## Planned Modules
-1. **ProjectWMD Core** *(in progress)* — Module registry, native scrollable **MODS** screen with module descriptions & enable/disable toggles.
-2. **Weapon Modding** *(next major milestone)* — Reverse engineer weapon parameter tables, crafting/scheme integration, and payload classes in Ghidra to support overriding stats, adding brand-new custom weapons, and scripting custom weapon behaviors.
-3. **Additional Content Modules** *(future)* — Hats, accessories, outfits, gravestones, speechbanks, vehicles, and custom maps.
+- Fast startup that skips intros and defers loading unused menu scenes until needed.
+- A native Mods tab built directly into the main menu where you can enable, disable, and configure mods in-game.
+- Camera overhaul with manual focus return delay, low-priority event filtering, expanded zoom bounds, tracking speed/smoothing, and additive explosion shake.
+- Visual Remaster using native OpenGL 3.3 post-processing shaders.
+- Hitstop for impactful explosions and heavy hits.
+- Smarter AI across all difficulty tiers, with better weapon selection and inventory handling.
+- Wild Modes pack including Escalation (Gun Game), Hot Potato, Mystery, and Monarch, plus a free Sandbox mode and extended scheme options (custom gravity, wind multiplier, bouncing worms, damage scale, walk speed).
+- Controls fixes for mouse keybindings and gamepad/keyboard switching.
+- Online Safe Mode: gameplay mods are automatically disabled in online matches to avoid desyncs, while visual mods stay active.
 
-## Quickstart (Build & Launch on Linux / Steam Proton)
-1. In Steam, set **Worms W.M.D → Properties → Compatibility** to force **Proton** (downloads Win32 `Worms W.M.D.exe`), and set **Launch Options** to:
-   ```
-   WINEDLLOVERRIDES="dinput8=n,b" %command% /NOMOVIES
-   ```
-2. Build & deploy:
-```bash
-# 1. Regenerate native frontend UI override
-python3 /home/mtdev/ProjectWMD/tools/patch_frontend_mods.py
+## Installing a release
 
-# 2. Compile & deploy 32-bit dinput8.dll
-make -C /home/mtdev/ProjectWMD/src/proxy clean all
-cp -f /home/mtdev/ProjectWMD/build/dinput8.dll "/mnt/HD2/SteamLibrary/steamapps/common/WormsWMD/dinput8.dll"
+1. Download the latest release from the [Releases](https://github.com/mtdevdev/ProjectWMD/releases/latest) page.
+2. Extract the archive into your Worms W.M.D installation folder (next to `Worms W.M.D.exe`).
+3. On Windows, launch the game normally.
+4. On Linux or Steam Deck (Proton), set Worms W.M.D to use Proton under Steam Properties -> Compatibility, and add this to Launch Options:
 
-# 3. Launch Worms W.M.D via Steam
-/home/mtdev/ProjectWMD/tools/launch_worms.sh
+```text
+WINEDLLOVERRIDES="dinput8=n,b" %command% /NOMOVIES
 ```
 
-## Documentation
-- [`AGENTS.md`](AGENTS.md) — Architecture, AI agent guidelines, and mandatory Ghidra RE workflow.
-- [`docs/OFFSETS.md`](docs/OFFSETS.md) — Ghidra-verified function addresses, vtables, struct layouts, and NDS IDs.
-- [`docs/ROADMAP.md`](docs/ROADMAP.md) — Phased implementation roadmap.
-- [`docs/RECON.md`](docs/RECON.md) & [`docs/DEEP_RECON.md`](docs/DEEP_RECON.md) — Binary & asset reconnaissance notes.
+## Building from source
+
+ProjectWMD compiles to a 32-bit Windows DLL (`build/dinput8.dll`) using MinGW (`i686-w64-mingw32-g++` and `i686-w64-mingw32-gcc`):
+
+```bash
+make -C src/proxy clean all
+```
+
+Then copy `build/dinput8.dll` (along with the `mods/` folder) into your Worms W.M.D game directory.
+
+## Online play note
+
+ProjectWMD does not support gameplay mods in online matches yet. Clicking any online mode (Ranked, Quick Game, Server Browser, Host Game) shows a confirmation prompt, and all gameplay modules automatically switch to vanilla passthrough during online matches.
+
+## License and disclaimer
+
+ProjectWMD is an independent fan project and is not affiliated with or endorsed by Team17. Worms W.M.D and all original game assets belong to Team17.
