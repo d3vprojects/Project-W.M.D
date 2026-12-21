@@ -868,6 +868,87 @@ def main():
 
         print("  Cloned MNU_OnlineWarnDialog (9 nodes + 4 native OK action buttons) -> key=6990 0x1B5A1B4E")
 
+        # =====================================================================
+        # 7. Clone Native Update Available Popup (DOWNLOAD + LATER + Worm)
+        # =====================================================================
+        upd_specs = [
+            ("893", TYPE_MNU, 7010, "MNU_UpdateDialog"),
+            ("912", TYPE_TEX, 7011, "TEX_UpdatePanel"),
+            ("924", TYPE_TXT, 7012, "TXT_UpdateTitle"),
+            ("942", TYPE_BTN, 7013, "BTN_UpdateOpen"),
+            ("959", TYPE_TXT, 7014, "TXT_UpdateBody"),
+            ("982", TYPE_TEX, 7015, "TEX_UpdateBacker"),
+            ("851", 0x1B6B,   7016, "XOM_UpdateWorm"),
+            ("994", TYPE_PLY, 7017, "PLY_UpdateFade"),
+            ("808", TYPE_BTN, 7018, "BTN_UpdateLater"),
+        ]
+        upd_remap = {ll_lst[src_k]["general"]["m_id"]: make_id(ttag, fkey) for src_k, ttag, fkey, _ in upd_specs}
+        for src_k, ttag, fkey, new_name in upd_specs:
+            node = copy.deepcopy(ll_lst[src_k])
+            old_id = node["general"]["m_id"]
+            old_pid = node["general"]["m_ParentID"]
+            node["general"]["m_id"] = upd_remap[old_id]
+            node["general"]["m_Name"] = new_name
+            node["general"]["m_ParentID"] = upd_remap.get(old_pid, 0x1B5A0002)
+            if "nds" in node:
+                node["nds"]["m_NDSID"] = {"m_FieldID": 0, "m_TableID": 0}
+            node["flags"]["m_bParentActive"] = True
+            if new_name == "MNU_UpdateDialog":
+                node["general"]["m_Layer"] = 10
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["flags"]["m_bClickable"] = False
+                node["flags"]["m_bFocusable"] = False
+                if "focus" in node:
+                    node["focus"]["m_FocusOrder"] = -1
+                if "mnu" in node:
+                    node["mnu"]["m_ActivatorID"] = 0
+                if "m_pEventSystem" in node:
+                    node["m_pEventSystem"]["list"] = {}
+            elif new_name == "TEX_UpdatePanel":
+                node["general"]["m_Layer"] = 18
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["flags"]["m_bClickable"] = False
+            elif new_name == "PLY_UpdateFade":
+                node["general"]["m_Layer"] = 17
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["flags"]["m_bClickable"] = False
+            elif new_name == "TEX_UpdateBacker":
+                node["general"]["m_Layer"] = 19
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["flags"]["m_bClickable"] = False
+            elif new_name == "TXT_UpdateTitle":
+                node["general"]["m_Layer"] = 19
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["txt"]["m_LocaliseToken"] = ""
+                node["txt"]["m_string"] = "UPDATE AVAILABLE"
+            elif new_name == "TXT_UpdateBody":
+                node["general"]["m_Layer"] = 20
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["txt"]["m_LocaliseToken"] = ""
+                node["txt"]["m_string"] = "A new version of ProjectWMD is available. Click DOWNLOAD to open GitHub Releases."
+            elif new_name in ("BTN_UpdateOpen", "BTN_UpdateLater"):
+                node["general"]["m_Layer"] = 19
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+                node["flags"]["m_bAlwaysFocusable"] = False
+                node["button"]["m_LocaliseTitleToken"] = ""
+                node["button"]["m_Title"] = "DOWNLOAD" if new_name == "BTN_UpdateOpen" else "LATER"
+                ev_list = node.get("m_pEventSystem", {}).get("list", {})
+                node.setdefault("m_pEventSystem", {})["list"] = {ek: ev_list[ek] for ek in ("7", "8") if ek in ev_list}
+            elif new_name == "XOM_UpdateWorm":
+                node["general"]["m_Layer"] = 20
+                node["flags"]["m_bActive"] = True
+                node["flags"]["m_bInvisible"] = False
+            added_nodes[str(fkey)] = node
+            used_keys.add(fkey)
+        print("  Cloned MNU_UpdateDialog (9 nodes w/ DOWNLOAD+LATER+Worm) -> key=7010 0x1B5A1B62")
+
     # Commit all allocated nodes & verify zero orphaned parents
     lst.update(added_nodes)
     all_mids = {v["general"]["m_id"] for v in lst.values()}
