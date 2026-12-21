@@ -377,6 +377,18 @@ static void*    g_btnUpdateOpen       = nullptr;
 static void*    g_mnuUpdateDialog     = nullptr;
 static void*    g_lastHiddenUpdatePtr = nullptr;
 static bool     g_updatePopupShown    = false;
+static ULONGLONG g_frontEndReadyMs    = 0;
+
+static bool IsCoreCheckUpdatesEnabled() {
+    for (int i = 0; i < g_mods.Count(); ++i) {
+        const auto* m = g_mods.Get(i);
+        if (m && m->id == "projectwmd_core") {
+            const std::string v = m->GetSettingValue("check_updates");
+            return v != "Off" && v != "off" && v != "false" && v != "0";
+        }
+    }
+    return true;
+}
 static constexpr uint32_t ID_TXT_OFFLINE_P0_NAM = 0x1B5D01B0; // Slot 0 player/CPU name
 static constexpr uint32_t ID_TEX_OFFLINE_P0_ICO = 0x1B5C01BC; // Slot 0 player/CPU portrait
 
@@ -1437,12 +1449,17 @@ static void __fastcall Hook_Btn_Update(void* self, void*) {
     g_btnUpdateCounter.fetch_add(1, std::memory_order_relaxed);
     if (!g_loggedFrontEndReady && g_jsonPreloadedCount.load(std::memory_order_relaxed) > 0) {
         g_loggedFrontEndReady = true;
+        g_frontEndReadyMs = GetTickCount64();
         g_mainThreadId.store(GetCurrentThreadId(), std::memory_order_relaxed);
         Log("[ProjectWMD] === MAIN MENU READY! (firstBtnId=0x%08lX, preloaded=%d, deferred=%d .bkm scenes) ===",
             static_cast<unsigned long>(id),
             g_jsonPreloadedCount.load(std::memory_order_relaxed),
             g_jsonDeferredCount.load(std::memory_order_relaxed));
-        projectwmd::update_checker::StartAsyncCheck(&Log, GetActiveWindow());
+        if (IsCoreCheckUpdatesEnabled()) {
+            projectwmd::update_checker::StartAsyncCheck(&Log, GetActiveWindow());
+        } else {
+            Log("[UpdateChecker] Disabled in ProjectWMD Core settings.");
+        }
     }
     uint32_t rev = GetCurrentUiRev();
 
@@ -1460,9 +1477,11 @@ static void __fastcall Hook_Btn_Update(void* self, void*) {
         }
     }
 
-    // Pop up the native Update Available dialog once on the Main Menu when a newer release is found
+    // Pop up the native Update Available dialog once on the Main Menu after the intro fade (~3.5s)
     if (!g_updatePopupShown && g_mnuUpdateDialog && g_btnUpdateOpen &&
-        g_mnuUpdateDialog == g_lastHiddenUpdatePtr) {
+        g_mnuUpdateDialog == g_lastHiddenUpdatePtr &&
+        g_frontEndReadyMs != 0 && (GetTickCount64() - g_frontEndReadyMs) >= 3500 &&
+        IsCoreCheckUpdatesEnabled()) {
         const auto upd = projectwmd::update_checker::GetStatus();
         if (upd.checked && upd.updateAvailable) {
             g_updatePopupShown = true;

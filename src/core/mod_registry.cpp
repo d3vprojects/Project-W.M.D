@@ -365,6 +365,16 @@ void ModRegistry::RegisterCoreModule() {
     unlockRewards.selectedIndex = 1; // ON by default
     core.settings.push_back(std::move(unlockRewards));
 
+    ModSetting checkUpdates;
+    checkUpdates.section     = "System";
+    checkUpdates.key         = "check_updates";
+    checkUpdates.label       = "Check for Updates";
+    checkUpdates.description = "Check GitHub for new releases";
+    checkUpdates.type        = "bool";
+    checkUpdates.options     = { "Off", "On" };
+    checkUpdates.selectedIndex = 1; // ON by default
+    core.settings.push_back(std::move(checkUpdates));
+
     ModSetting platExclusives;
     platExclusives.section     = "Restored Content";
     platExclusives.key         = "platform_exclusives";
