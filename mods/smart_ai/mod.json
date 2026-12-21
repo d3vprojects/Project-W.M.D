@@ -1,0 +1,73 @@
+{
+  "id": "smart_ai",
+  "name": "Smart AI",
+  "version": "1.0.0",
+  "author": "ProjectWMD",
+  "type": "Gameplay",
+  "description": "# Smart AI Overhaul\nMakes Worms W.M.D CPU opponents play fast, sharp, and human-like.\n\n## Key Features\n- 12-24x faster AI search (eliminates long thinking stalls)\n- Stops wall-shooting & boosts water/low-HP kill confirmation\n- Stops AI from entering vehicles just to sit idle\n- Deterministic surplus weapon dismantling & crafting\n- Real-time adaptive tactics against human and AI opponents",
+  "settings": [
+    {
+      "section": "Thinking & Speed",
+      "key": "fast_thinking",
+      "label": "Fast Thinking",
+      "description": "12-24x faster AI search, cuts thinking stalls",
+      "type": "choice",
+      "options": ["Fast", "Instant", "Off"],
+      "default": "Fast"
+    },
+    {
+      "section": "Combat & Tactics",
+      "key": "smart_aim",
+      "label": "Smart Aim & Finishers",
+      "description": "Stops wall-shooting, boosts water & low-HP kills",
+      "type": "choice",
+      "options": ["On", "Off"],
+      "default": "On"
+    },
+    {
+      "section": "Combat & Tactics",
+      "key": "smart_vehicles",
+      "label": "Smart Vehicles",
+      "description": "Stops AI entering vehicles just to sit idle",
+      "type": "choice",
+      "options": ["On", "Off"],
+      "default": "On"
+    },
+    {
+      "section": "Combat & Tactics",
+      "key": "smart_crafting",
+      "label": "Smart Crafting",
+      "description": "Deterministic weapon dismantling & crafting",
+      "type": "choice",
+      "options": ["On", "Off"],
+      "default": "On"
+    },
+    {
+      "section": "Combat & Tactics",
+      "key": "adaptive_tactics",
+      "label": "Adaptive Tactics",
+      "description": "Profiles human & AI opponents in real time",
+      "type": "choice",
+      "options": ["On", "Off"],
+      "default": "On"
+    },
+    {
+      "section": "Combat & Tactics",
+      "key": "adaptive_inventory",
+      "label": "Adaptive Inventory",
+      "description": "Mode-agnostic weapon reconciliation for low-ammo & custom modes",
+      "type": "choice",
+      "options": ["On", "Off"],
+      "default": "On"
+    },
+    {
+      "section": "Combat & Tactics",
+      "key": "no_skip_fallback",
+      "label": "No-Skip Fallback",
+      "description": "Prevents unnecessary Skip Go by prioritizing real weapons & relaxing thresholds when needed",
+      "type": "choice",
+      "options": ["On", "Off"],
+      "default": "On"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "hitstop",
+  "name": "Hitstop",
+  "icon": "icon.png",
+  "version": "1.0.0",
+  "author": "ProjectWMD",
+  "type": "Gameplay",
+  "description": "# Cinematic Hitstop\nTurns heavy impacts and lethal blows into dramatic action moments with a 3-act choreography.\n\n## Three-Act Choreography\n- Impact Freeze: brief freeze-frame + dry camera jolt on impact\n- Slow-Motion Flight: dramatic slow-mo as worms & debris fly\n- Smooth Recovery: seamless return to full game speed\n\n## Smart Triggering\nOnly triggers on heavy blasts, huge launches (Bat, Fire Punch), and lethal blows.",
+  "settings": [
+    {
+      "section": "Feel",
+      "key": "preset",
+      "label": "Hitstop Style",
+      "description": "Freeze duration and slow-motion strength",
+      "type": "choice",
+      "options": ["Subtle", "Cinematic", "Dramatic"],
+      "default": "Cinematic"
+    },
+    {
+      "section": "Feel",
+      "key": "impact_jolt",
+      "label": "Freeze Camera Jolt",
+      "description": "Crisp dry camera punch during freeze",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Triggers",
+      "key": "sensitivity",
+      "label": "Trigger Threshold",
+      "description": "Minimum impact strength required",
+      "type": "choice",
+      "options": ["All Solid Hits", "Heavy Hits", "Massive Only"],
+      "default": "Heavy Hits"
+    },
+    {
+      "section": "Triggers",
+      "key": "lethal_trigger",
+      "label": "Trigger On Kill",
+      "description": "Always trigger on killing blows",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "System",
+      "key": "cooldown",
+      "label": "Cooldown",
+      "description": "Minimum time between hitstop moments",
+      "type": "choice",
+      "options": ["Short", "Normal", "Long"],
+      "default": "Normal"
+    }
+  ]
+}

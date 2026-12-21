@@ -1,0 +1,19 @@
+{
+  "id": "weapon_fusion",
+  "name": "Weapon Fusion",
+  "icon": "icon.png",
+  "version": "0.1.0",
+  "author": "ProjectWMD",
+  "type": "Gameplay",
+  "description": "# Weapon Fusion\nAdds a native FUSION tab to the in-game Weapon Panel where you can combine two weapons from your inventory into a unique hybrid weapon placed into your bottom crafted slots.\n\n## Prototype Recipe\n- Bazooka + Grenade -> Frag Bazooka\n- Fires and explodes like a classic Bazooka\n- Pops out a live bouncing Grenade from the blast that explodes after its fuse runs out",
+  "settings": [
+    {
+      "section": "Fusion",
+      "key": "consume_ingredients",
+      "label": "Consume Base Ammo",
+      "description": "Consumes 1 ammo from each fused weapon",
+      "type": "bool",
+      "default": "true"
+    }
+  ]
+}

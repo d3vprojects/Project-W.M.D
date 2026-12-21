@@ -1,0 +1,29 @@
+# Build artifacts & compiled binaries
+build/
+*.o
+*.d
+*.a
+*.dll
+*.exe
+*.pdb
+*.log
+
+# Reverse engineering dumps, Ghidra project & extracted game files (large / copyrighted)
+re/
+
+# Runtime user configs
+mods/*/config.ini
+projectwmd.ini
+
+# Python & Node artifacts
+__pycache__/
+*.pyc
+.venv/
+website/node_modules/
+website/dist/
+website/.next/
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+*.swp

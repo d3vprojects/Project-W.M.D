@@ -1,0 +1,99 @@
+{
+  "id": "camera_shake",
+  "name": "Camera",
+  "icon": "icon.png",
+  "version": "1.5.1",
+  "author": "ProjectWMD",
+  "type": "Camera",
+  "description": "# Camera\nUnified camera overhaul combining manual focus control, expanded zoom, smooth tracking speed, and additive trauma-based camera shake.\n\n## Key Features\n- Focus Return: extend or disable the forced auto-focus snap back\n- Expanded Max Zoom Out & adjustable Tracking Speed\n- Continuous trauma stacking for Armageddon, Air Strikes & Cluster Bombs\n- Incoming missile rumble that escalates until impact or splash\n- Distance falloff & subtle Z-axis impact zoom punch",
+  "settings": [
+    {
+      "section": "Camera",
+      "key": "manual_hold",
+      "label": "Focus Return",
+      "description": "Delay before auto-focus snaps back",
+      "type": "choice",
+      "options": ["Vanilla", "5s", "15s", "Never"],
+      "default": "Vanilla"
+    },
+    {
+      "section": "Camera",
+      "key": "event_filter",
+      "label": "Ignore Events",
+      "description": "Skip low-priority camera steals",
+      "type": "choice",
+      "options": ["Vanilla", "Lowest", "Low", "Medium"],
+      "default": "Vanilla"
+    },
+    {
+      "section": "Camera",
+      "key": "zoom_out",
+      "label": "Max Zoom Out",
+      "description": "Expand maximum camera zoom-out distance",
+      "type": "choice",
+      "options": ["Vanilla", "1.15x", "1.3x", "1.5x"],
+      "default": "Vanilla"
+    },
+    {
+      "section": "Camera",
+      "key": "zoom_in",
+      "label": "Min Zoom In",
+      "description": "Allow closer camera zoom-in",
+      "type": "choice",
+      "options": ["Vanilla", "0.85x", "0.7x", "0.55x"],
+      "default": "Vanilla"
+    },
+    {
+      "section": "Camera",
+      "key": "pan_speed",
+      "label": "Tracking Speed",
+      "description": "Speed when following active targets",
+      "type": "choice",
+      "options": ["Slow", "Normal", "Fast", "Snappy"],
+      "default": "Normal"
+    },
+    {
+      "section": "Camera",
+      "key": "smoothing",
+      "label": "Smoothing",
+      "description": "Damping when camera glides to target",
+      "type": "choice",
+      "options": ["Snappy", "Normal", "Smooth", "Cinematic"],
+      "default": "Normal"
+    },
+    {
+      "section": "Shake",
+      "key": "intensity",
+      "label": "Shake Intensity",
+      "description": "Overall shake amplitude and zoom punch",
+      "type": "choice",
+      "options": ["Subtle", "Normal", "Strong", "Extreme"],
+      "default": "Normal"
+    },
+    {
+      "section": "Shake",
+      "key": "decay_speed",
+      "label": "Decay Speed",
+      "description": "How fast explosion shake fades out",
+      "type": "choice",
+      "options": ["Slow", "Normal", "Snappy"],
+      "default": "Normal"
+    },
+    {
+      "section": "Effects",
+      "key": "incoming_shake",
+      "label": "Incoming Rumble",
+      "description": "Tension vibration for falling projectiles",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Effects",
+      "key": "distance_falloff",
+      "label": "Distance Falloff",
+      "description": "Softens shake for off-screen explosions",
+      "type": "bool",
+      "default": "true"
+    }
+  ]
+}

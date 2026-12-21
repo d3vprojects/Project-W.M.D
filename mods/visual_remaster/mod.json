@@ -1,0 +1,82 @@
+{
+  "id": "visual_remaster",
+  "name": "Visual Remaster",
+  "icon": "icon.png",
+  "version": "1.0.0",
+  "author": "ProjectWMD",
+  "type": "Visual",
+  "description": "# Visual Remaster (OpenGL GLSL)\nModernizes Worms W.M.D (2016) with a native OpenGL post-processing pipeline.\n\n## Key Features\n- Screen-space explosion shockwaves & crater heat-haze\n- Dynamic 2D radial explosion lighting\n- Multi-pass Dual-Kawase HDR bloom\n- AMD FidelityFX CAS sharpening for crisp 2D art\n- ACES Filmic tone mapping & impact chromatic aberration",
+  "settings": [
+    {
+      "section": "Color & Sharpness",
+      "key": "color_preset",
+      "label": "Color Grading",
+      "description": "ACES filmic tone mapping profile",
+      "type": "choice",
+      "options": ["Crisp Remaster", "Cinematic Warm", "Vivid Arcade", "Off"],
+      "default": "Crisp Remaster"
+    },
+    {
+      "section": "Color & Sharpness",
+      "key": "cas_sharpening",
+      "label": "CAS Sharpening",
+      "description": "Sharpens 2D sprites and terrain",
+      "type": "choice",
+      "options": ["Off", "Subtle", "Normal", "Strong"],
+      "default": "Normal"
+    },
+    {
+      "section": "Color & Sharpness",
+      "key": "vignette",
+      "label": "Vignette",
+      "description": "Subtle edge darkening",
+      "type": "choice",
+      "options": ["Off", "Subtle", "Normal"],
+      "default": "Subtle"
+    },
+    {
+      "section": "Lighting & Bloom",
+      "key": "bloom_strength",
+      "label": "Modern Bloom",
+      "description": "HDR glow on bright explosions",
+      "type": "choice",
+      "options": ["Off", "Subtle", "Normal", "Strong"],
+      "default": "Normal"
+    },
+    {
+      "section": "Lighting & Bloom",
+      "key": "explosion_lighting",
+      "label": "Explosion Lighting",
+      "description": "Radial light flash on blasts",
+      "type": "choice",
+      "options": ["Off", "Subtle", "Normal", "Strong"],
+      "default": "Normal"
+    },
+    {
+      "section": "Explosion FX",
+      "key": "shockwave",
+      "label": "Blast Shockwave",
+      "description": "Refraction wave and heat-haze",
+      "type": "choice",
+      "options": ["Off", "Subtle", "Normal", "Strong"],
+      "default": "Normal"
+    },
+    {
+      "section": "Explosion FX",
+      "key": "impact_ca",
+      "label": "Impact Aberration",
+      "description": "Chromatic split on heavy hits",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "section": "Explosion FX",
+      "key": "explosion_sparks",
+      "label": "Blast Sparks & Dust",
+      "description": "Physics-driven sparks, crater embers, and wind-drifting explosion dust",
+      "type": "choice",
+      "options": ["Off", "Subtle", "Normal", "Strong"],
+      "default": "Normal"
+    }
+  ]
+}
