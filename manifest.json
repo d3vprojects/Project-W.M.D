@@ -1,7 +1,7 @@
 {
-  "version": "0.6.0",
+  "version": "0.6.1",
   "release_url": "https://github.com/mtdevdev/ProjectWMD/releases/latest",
-  "download_url": "",
-  "sha256": "",
-  "notes": "ProjectWMD v0.6.0: Camera overhaul, Online Safe Mode, Wild Modes, Smart AI, Visual Remaster."
+  "download_url": "https://github.com/mtdevdev/ProjectWMD/releases/download/v0.6.1/ProjectWMD-v0.6.1.zip",
+  "sha256": "b00e439b44776c399ece5d351420e674569ae0dd13870e8c4716f2052c208836",
+  "notes": "Test release v0.6.1: unified Camera mod, Online Safe Mode popup, and in-game Update Available notifier."
 }
