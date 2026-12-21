@@ -363,6 +363,9 @@ static constexpr uint32_t ID_BTN_PROXY_HOST         = 0x1B661B58; // key 7000
 static constexpr uint32_t ID_BTN_PROXY_1VS1         = 0x1B661B59; // key 7001
 static constexpr uint32_t ID_BTN_PROXY_QUICK        = 0x1B661B5A; // key 7002
 static constexpr uint32_t ID_BTN_PROXY_BROWSE       = 0x1B661B5B; // key 7003
+static constexpr uint32_t ID_BTN_UPDATE_OPEN        = 0x1B661B65; // key 7013 (Update DOWNLOAD)
+static constexpr uint32_t ID_TXT_UPDATE_BODY        = 0x1B5D1B66; // key 7014 (Update Body Text)
+static constexpr uint32_t ID_BTN_UPDATE_LATER       = 0x1B661B6A; // key 7018 (Update LATER)
 static void*    g_btnOnlineWarnOk     = nullptr;
 static void*    g_mnuOnlineWarn       = nullptr;
 static void*    g_lastHiddenWarnPtr   = nullptr;
@@ -370,6 +373,10 @@ static void*    g_btnOnlineProxy[4]   = { nullptr, nullptr, nullptr, nullptr };
 static int      g_pendingOnlineIdx    = -1;
 static void*    g_pendingOnlineBtn    = nullptr;
 static int      g_hideOnlineWarnTicks = 0;
+static void*    g_btnUpdateOpen       = nullptr;
+static void*    g_mnuUpdateDialog     = nullptr;
+static void*    g_lastHiddenUpdatePtr = nullptr;
+static bool     g_updatePopupShown    = false;
 static constexpr uint32_t ID_TXT_OFFLINE_P0_NAM = 0x1B5D01B0; // Slot 0 player/CPU name
 static constexpr uint32_t ID_TEX_OFFLINE_P0_ICO = 0x1B5C01BC; // Slot 0 player/CPU portrait
 
@@ -1392,6 +1399,21 @@ static uint8_t __fastcall Hook_Btn_OnInput(void* self, void*, uint8_t pressed, u
             Log("[ProjectWMD] Online Multiplayer confirmed (btn=0x%08lX); event[30] armed (auto-hide in 3 ticks).",
                 static_cast<unsigned long>(id));
             return ret;
+        } else if (id == ID_BTN_UPDATE_OPEN) {
+            if (g_mnuUpdateDialog) {
+                SetWidgetActive(g_mnuUpdateDialog, false);
+            }
+            RebuildSceneFocus(self);
+            projectwmd::update_checker::OpenReleasePage();
+            Log("[ProjectWMD] Update popup: opening GitHub Releases page.");
+            return 0;
+        } else if (id == ID_BTN_UPDATE_LATER) {
+            if (g_mnuUpdateDialog) {
+                SetWidgetActive(g_mnuUpdateDialog, false);
+            }
+            RebuildSceneFocus(self);
+            Log("[ProjectWMD] Update popup dismissed.");
+            return 0;
         } else if (id == ID_BTN_ONLINE_WARN_CANCEL) {
             if (g_mnuOnlineWarn) {
                 SetWidgetActive(g_mnuOnlineWarn, false);
@@ -1423,6 +1445,33 @@ static void __fastcall Hook_Btn_Update(void* self, void*) {
         projectwmd::update_checker::StartAsyncCheck(&Log, GetActiveWindow());
     }
     uint32_t rev = GetCurrentUiRev();
+
+    if (id == ID_BTN_UPDATE_OPEN) {
+        g_btnUpdateOpen = self;
+        void* panel = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0xE0);
+        void* dialog = panel ? *reinterpret_cast<void**>(reinterpret_cast<char*>(panel) + 0xE0) : nullptr;
+        if (dialog) {
+            g_mnuUpdateDialog = dialog;
+            if (g_mnuUpdateDialog != g_lastHiddenUpdatePtr) {
+                g_lastHiddenUpdatePtr = g_mnuUpdateDialog;
+                SetWidgetActive(g_mnuUpdateDialog, false);
+                RebuildSceneFocus(self);
+            }
+        }
+    }
+
+    // Pop up the native Update Available dialog once on the Main Menu when a newer release is found
+    if (!g_updatePopupShown && g_mnuUpdateDialog && g_btnUpdateOpen &&
+        g_mnuUpdateDialog == g_lastHiddenUpdatePtr) {
+        const auto upd = projectwmd::update_checker::GetStatus();
+        if (upd.checked && upd.updateAvailable) {
+            g_updatePopupShown = true;
+            SetWidgetActive(g_mnuUpdateDialog, true);
+            RebuildSceneFocus(g_btnUpdateOpen);
+            Log("[ProjectWMD] Showing native Update Available popup (v%s -> v%s).",
+                upd.currentVersion.c_str(), upd.latestVersion.c_str());
+        }
+    }
 
     if (id == ID_BTN_ONLINE_WARN_OK && g_hideOnlineWarnTicks > 0 && g_mnuOnlineWarn) {
         if (--g_hideOnlineWarnTicks == 0) {
@@ -1789,7 +1838,20 @@ static void __fastcall Hook_Txt_Update(void* self, void*) {
         char* buf = reinterpret_cast<char*>(self) + 0x2A8;
         uint32_t rev = GetCurrentUiRev();
 
-        if (id == ID_TXT_OFFLINE_P0_NAM) {
+        if (id == ID_TXT_UPDATE_BODY) {
+            const auto upd = projectwmd::update_checker::GetStatus();
+            if (upd.updateAvailable && !upd.latestVersion.empty()) {
+                char msg[256];
+                std::snprintf(msg, sizeof(msg),
+                              "ProjectWMD v%s is available (you have v%s). Click DOWNLOAD to open GitHub Releases.",
+                              upd.latestVersion.c_str(), upd.currentVersion.c_str());
+                if (std::strcmp(buf, msg) != 0) {
+                    std::strncpy(buf, msg, 255);
+                    buf[255] = '\0';
+                    MarkWidgetDirty(self);
+                }
+            }
+        } else if (id == ID_TXT_OFFLINE_P0_NAM) {
             // Detect whether Slot 0 holds an AI/CPU team (name starts with "CPU") vs Human
             g_lobbySlot0IsCpu = (strncmp(buf, "CPU", 3) == 0);
             projectwmd::core_qol::SetLobbySlot0IsCpu(g_lobbySlot0IsCpu);
